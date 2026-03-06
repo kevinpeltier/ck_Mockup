@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CK People & Process</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --bg-2: #0a1b33;
+        --panel: rgba(10, 23, 43, 0.76);
+        --panel-strong: rgba(8, 19, 36, 0.92);
+        --text: #edf4ff;
+        --muted: #99a8bd;
+        --line: rgba(255, 255, 255, 0.1);
+        --blue: #0e88d3;
+        --blue-deep: #06558f;
+        --steel: #6d727b;
+        --steel-dark: #2a2f37;
+        --white: #ffffff;
+        --glow: rgba(14, 136, 211, 0.3);
+        --radius: 24px;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        --max: 1240px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(14, 136, 211, 0.25),
+            transparent 32%
+          ),
+          radial-gradient(
+            circle at 85% 20%,
+            rgba(255, 255, 255, 0.08),
+            transparent 18%
+          ),
+          linear-gradient(180deg, #08111f 0%, #07111f 42%, #050b15 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.28),
+          transparent 80%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .shell {
+        position: relative;
+        z-index: 1;
+        width: min(calc(100% - 40px), var(--max));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(16px);
+        background: rgba(5, 12, 22, 0.65);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .topbar-inner {
+        width: min(calc(100% - 40px), var(--max));
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-mark {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        background: linear-gradient(
+          145deg,
+          rgba(14, 136, 211, 0.15),
+          rgba(255, 255, 255, 0.04)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: grid;
+        place-items: center;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.08),
+          0 0 0 1px rgba(14, 136, 211, 0.08),
+          0 20px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      .brand-mark img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 20px rgba(14, 136, 211, 0.12));
+      }
+
+      .brand-copy strong {
+        display: block;
+        font-size: 0.98rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .brand-copy span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.78rem;
+        margin-top: 3px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .nav a {
+        color: #d6e4f5;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 0.94rem;
+        transition: 0.25s ease;
+      }
+
+      .nav a:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 22px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease,
+          background 0.25s ease;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        color: white;
+        background: linear-gradient(135deg, var(--blue) 0%, #0b6bab 100%);
+        box-shadow: 0 12px 30px rgba(14, 136, 211, 0.32);
+      }
+
+      .btn-secondary {
+        color: var(--text);
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .hero {
+        padding: 54px 0 48px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .hero-copy,
+      .hero-panel,
+      .section-panel,
+      .metric-card,
+      .service-card,
+      .case-card,
+      .contact-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: var(--shadow);
+        border-radius: var(--radius);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-copy {
+        padding: 42px;
+        min-height: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero-copy::before,
+      .hero-panel::before,
+      .section-panel::before,
+      .metric-card::before,
+      .service-card::before,
+      .case-card::before,
+      .contact-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.08),
+          transparent 28%,
+          transparent 72%,
+          rgba(14, 136, 211, 0.08)
+        );
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        width: fit-content;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        color: #d5e8ff;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.75rem;
+        margin-bottom: 22px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(3rem, 6vw, 5.8rem);
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+        max-width: 11ch;
+      }
+
+      .hero h1 .accent {
+        color: #8dd4ff;
+        text-shadow: 0 0 25px rgba(14, 136, 211, 0.22);
+      }
+
+      .hero p {
+        margin: 24px 0 0;
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 1.08rem;
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .hero-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .mini-stat {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .mini-stat strong {
+        display: block;
+        font-size: 1.45rem;
+        margin-bottom: 6px;
+      }
+
+      .mini-stat span {
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      .hero-panel {
+        padding: 28px;
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        gap: 20px;
+        min-height: 600px;
+        background:
+          radial-gradient(
+            circle at 80% 0%,
+            rgba(14, 136, 211, 0.28),
+            transparent 28%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.06),
+            rgba(255, 255, 255, 0.02)
+          );
+      }
+
+      .hero-logo-card {
+        padding: 28px;
+        border-radius: 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        min-height: 260px;
+        display: grid;
+        place-items: center;
+      }
+
+      .hero-logo-card img {
+        width: 100%;
+        max-width: 340px;
+        object-fit: contain;
+        filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.35));
+      }
+
+      .hero-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .hero-panel-head strong {
+        font-size: 1rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .status-pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(14, 136, 211, 0.14);
+        border: 1px solid rgba(14, 136, 211, 0.24);
+        color: #9fdcff;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .dashboard {
+        display: grid;
+        gap: 14px;
+      }
+
+      .dashboard-row {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 14px;
+      }
+
+      .dash-card {
+        border-radius: 20px;
+        padding: 20px;
+        background: rgba(8, 18, 34, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        min-height: 140px;
+      }
+
+      .dash-card h3,
+      .dash-card h4 {
+        margin: 0 0 12px;
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #d8e3f0;
+      }
+
+      .signal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .signal {
+        padding: 14px;
+        border-radius: 16px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .signal strong {
+        display: block;
+        font-size: 1.35rem;
+        margin-bottom: 4px;
+      }
+      .signal span {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .bars {
+        display: flex;
+        align-items: end;
+        gap: 10px;
+        height: 130px;
+        padding-top: 8px;
+      }
+
+      .bar {
+        flex: 1;
+        border-radius: 18px 18px 6px 6px;
+        background: linear-gradient(
+          180deg,
+          #8fd7ff 0%,
+          var(--blue) 65%,
+          #063a62 100%
+        );
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        position: relative;
+      }
+
+      .bar::after {
+        content: attr(data-label);
+        position: absolute;
+        bottom: -24px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      section {
+        padding: 34px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(1.9rem, 3vw, 3rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .section-head p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        max-width: 58ch;
+        line-height: 1.7;
+      }
+
+      .metrics-grid,
+      .services-grid,
+      .case-grid,
+      .contact-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .case-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .metric-card,
+      .service-card,
+      .case-card,
+      .contact-card {
+        padding: 24px;
+      }
+
+      .metric-card strong {
+        display: block;
+        font-size: 2.4rem;
+        margin-bottom: 8px;
+        letter-spacing: -0.04em;
+      }
+
+      .metric-card span,
+      .service-card p,
+      .case-card p,
+      .contact-card p,
+      .list li,
+      .contact-list li {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .kicker {
+        display: inline-flex;
+        padding: 7px 12px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+        font-size: 0.73rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        color: #dbebff;
+      }
+
+      .service-card h3,
+      .case-card h3,
+      .contact-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.3rem;
+        letter-spacing: -0.02em;
+      }
+
+      .service-card ul,
+      .contact-list,
+      .list {
+        margin: 16px 0 0;
+        padding-left: 18px;
+      }
+
+      .service-card li,
+      .contact-list li,
+      .list li {
+        margin-bottom: 10px;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .timeline-step {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 14px;
+        align-items: start;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .step-no {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(14, 136, 211, 0.24),
+          rgba(255, 255, 255, 0.05)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-weight: 800;
+      }
+
+      .timeline-step strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1.02rem;
+      }
+
+      .cta {
+        padding: 20px 0 72px;
+      }
+
+      .cta-banner {
+        padding: 34px;
+        border-radius: 32px;
+        background:
+          radial-gradient(
+            circle at left top,
+            rgba(14, 136, 211, 0.25),
+            transparent 35%
+          ),
+          linear-gradient(135deg, rgba(8, 18, 34, 0.96), rgba(10, 26, 48, 0.9));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .cta-banner h2 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        letter-spacing: -0.04em;
+      }
+
+      .cta-banner p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 60ch;
+        line-height: 1.7;
+      }
+
+      footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 18px 0 30px;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        width: min(calc(100% - 40px), var(--max));
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.7s ease;
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1100px) {
+        .hero-grid,
+        .contact-grid,
+        .case-grid,
+        .services-grid,
+        .metrics-grid,
+        .dashboard-row {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy,
+        .hero-panel {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topbar-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .nav {
+          width: 100%;
+        }
+        .hero-copy,
+        .hero-panel,
+        .metric-card,
+        .service-card,
+        .case-card,
+        .contact-card,
+        .cta-banner {
+          padding: 22px;
+        }
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        .hero-strip,
+        .signal-grid {
+          grid-template-columns: 1fr;
+        }
+        .bars {
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#home">
+          <div class="brand-mark">
+            <img src="logo.png" alt="CK logo" />
+          </div>
+          <div class="brand-copy">
+            <strong>CK People &amp; Process</strong>
+            <span>People strategy • process systems • transformation</span>
+          </div>
+        </a>
+
+        <nav class="nav">
+          <a href="#capabilities">Capabilities</a>
+          <a href="#approach">Approach</a>
+          <a href="#results">Results</a>
+          <a href="#contact" class="btn btn-secondary">Start a Conversation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero shell" id="home">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="eyebrow">
+              Built for organizations that need clarity at scale
+            </div>
+            <h1>
+              Bold systems.<br />
+              Elite execution.<br />
+              <span class="accent">People and process aligned.</span>
+            </h1>
+            <p>
+              CK People &amp; Process helps leadership teams remove friction,
+              modernize workflows, strengthen accountability, and create
+              operating systems that feel disciplined, premium, and ready for
+              serious growth.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary"
+                >Book an Advisory Call</a
+              >
+              <a href="#capabilities" class="btn btn-secondary"
+                >Explore Services</a
+              >
+            </div>
+
+            <div class="hero-strip">
+              <div class="mini-stat">
+                <strong>HR + Tech</strong>
+                <span
+                  >Human strategy paired with process architecture and practical
+                  systems design.</span
+                >
+              </div>
+              <div class="mini-stat">
+                <strong>Executive Ready</strong>
+                <span
+                  >Clear messaging, sharp visuals, and premium delivery built
+                  for trust.</span
+                >
+              </div>
+              <div class="mini-stat">
+                <strong>Operational Depth</strong>
+                <span
+                  >From org design to automation, we turn messy reality into
+                  repeatable structure.</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel reveal">
+            <div class="hero-panel-head">
+              <strong>Operating Command View</strong>
+              <div class="status-pill">High-performance mockup</div>
+            </div>
+
+            <div class="hero-logo-card">
+              <img src="logo.png" alt="CK company logo" />
+            </div>
+
+            <div class="dashboard">
+              <div class="dash-card">
+                <h3>Transformation Signals</h3>
+                <div class="signal-grid">
+                  <div class="signal">
+                    <strong>94%</strong>
+                    <span>Process visibility</span>
+                  </div>
+                  <div class="signal">
+                    <strong>31%</strong>
+                    <span>Decision lag reduced</span>
+                  </div>
+                  <div class="signal">
+                    <strong>4.7/5</strong>
+                    <span>Leadership confidence</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dashboard-row">
+                <div class="dash-card">
+                  <h4>Performance Uplift</h4>
+                  <div
+                    class="bars"
+                    aria-label="Decorative chart showing performance growth"
+                  >
+                    <div class="bar" style="height: 38%" data-label="Q1"></div>
+                    <div class="bar" style="height: 54%" data-label="Q2"></div>
+                    <div class="bar" style="height: 72%" data-label="Q3"></div>
+                    <div class="bar" style="height: 88%" data-label="Q4"></div>
+                  </div>
+                </div>
+                <div class="dash-card">
+                  <h4>Focus Areas</h4>
+                  <ul class="list">
+                    <li>Leadership operating rhythm</li>
+                    <li>Process redesign and governance</li>
+                    <li>Technology adoption and automation</li>
+                    <li>Cross-functional accountability</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell" id="capabilities">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Capabilities</div>
+            <h2>
+              Premium consulting for people systems and operational precision.
+            </h2>
+            <p>
+              This concept leans into a high-trust, high-performance identity.
+              The feel is part executive boardroom, part mission control, with
+              strong visual hierarchy and a sharper enterprise edge than a
+              typical consulting site.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="kicker">People Strategy</div>
+            <h3>Organizational structure that actually works</h3>
+            <p>
+              Clarify leadership roles, accountability, communication paths, and
+              team design so the business stops depending on informal
+              workarounds.
+            </p>
+            <ul>
+              <li>Org design and reporting structure</li>
+              <li>Role clarity and ownership mapping</li>
+              <li>Performance rhythm and management systems</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="kicker">Process Systems</div>
+            <h3>Repeatable workflows with executive visibility</h3>
+            <p>
+              Rebuild fragmented processes into streamlined systems with better
+              documentation, cleaner handoffs, and measurable control points.
+            </p>
+            <ul>
+              <li>Process mapping and redesign</li>
+              <li>SOP and governance framework creation</li>
+              <li>KPI dashboards and escalation logic</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="kicker">Technology Enablement</div>
+            <h3>Practical automation without the fluff</h3>
+            <p>
+              Use the right tools to remove admin drag, support decision-making,
+              and make day-to-day operations faster and cleaner.
+            </p>
+            <ul>
+              <li>Automation opportunity assessment</li>
+              <li>Internal tools and systems planning</li>
+              <li>Adoption support and rollout alignment</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell" id="approach">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Approach</div>
+            <h2>A measured, executive-level engagement model.</h2>
+            <p>
+              The site language and layout are designed to make CK feel
+              disciplined, intelligent, and capable of walking into complex
+              environments with confidence.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <article class="section-panel reveal" style="padding: 26px">
+            <div class="kicker">Engagement Flow</div>
+            <div class="timeline">
+              <div class="timeline-step">
+                <div class="step-no">01</div>
+                <div>
+                  <strong>Diagnose the friction</strong>
+                  <span
+                    >Review current structures, workflows, and decision
+                    bottlenecks to find what is actually slowing the
+                    organization down.</span
+                  >
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-no">02</div>
+                <div>
+                  <strong>Architect the operating model</strong>
+                  <span
+                    >Design the target structure, governance, communication
+                    flow, and process framework for a more controlled
+                    environment.</span
+                  >
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-no">03</div>
+                <div>
+                  <strong>Implement with leadership alignment</strong>
+                  <span
+                    >Roll out changes with practical tools, visible milestones,
+                    and strong buy-in across the organization.</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contact-card reveal">
+            <div class="kicker">Why this concept works</div>
+            <h3>Designed to feel premium from the first scroll</h3>
+            <p>
+              The darker palette, sharper spacing, bold typography, glass
+              panels, and dashboard visuals help CK stand apart from generic
+              consulting firms. It signals high standards, executive
+              seriousness, and modern capability.
+            </p>
+            <ul class="contact-list">
+              <li>Strong use of the blue and steel tones from your logo</li>
+              <li>Enterprise-grade visual treatment without feeling cold</li>
+              <li>Easy to evolve later into a real multi-page site</li>
+              <li>Built in plain HTML, CSS, and JavaScript structure</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell" id="results">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Results Snapshot</div>
+            <h2>Visual proof points that make the brand feel credible.</h2>
+            <p>
+              For the mockup, these numbers are placeholder content. But the
+              layout is ready for real case studies, KPIs, and client outcomes
+              later.
+            </p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card reveal">
+            <strong>30%+</strong>
+            <span
+              >Faster operating rhythm after redesigning leadership and workflow
+              handoffs.</span
+            >
+          </article>
+          <article class="metric-card reveal">
+            <strong>18 hrs</strong>
+            <span
+              >Weekly admin effort eliminated through smarter systems and
+              cleaner ownership.</span
+            >
+          </article>
+          <article class="metric-card reveal">
+            <strong>3x</strong>
+            <span
+              >Improvement in process visibility across functions, priorities,
+              and bottlenecks.</span
+            >
+          </article>
+          <article class="metric-card reveal">
+            <strong>90 days</strong>
+            <span
+              >Example transformation horizon for diagnosis, design, and initial
+              implementation.</span
+            >
+          </article>
+        </div>
+
+        <div class="case-grid" style="margin-top: 18px">
+          <article class="case-card reveal">
+            <div class="kicker">Case Study Format</div>
+            <h3>Stabilizing a growing company under strain</h3>
+            <p>
+              Showcase how CK helps a company tighten communication, redefine
+              structure, and build operating discipline without slowing down the
+              business.
+            </p>
+          </article>
+          <article class="case-card reveal">
+            <div class="kicker">Case Study Format</div>
+            <h3>Turning fragmented tools into one coherent system</h3>
+            <p>
+              Show before-and-after conditions with cleaner workflows, better
+              visibility, and a better experience for managers and teams.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta shell" id="contact">
+        <div class="cta-banner reveal">
+          <div>
+            <div class="eyebrow">CK People &amp; Process</div>
+            <h2>Build the kind of business people trust instantly.</h2>
+            <p>
+              This mockup is intentionally bold. It is meant to position CK as
+              elite, modern, and highly capable. From here, the next move would
+              be refining copy, adding your actual service lines, and building
+              out a real navigation structure.
+            </p>
+          </div>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap">
+            <a href="#home" class="btn btn-secondary">Back to Top</a>
+            <a href="#capabilities" class="btn btn-primary"
+              >Refine This Concept</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© 2026 CK People &amp; Process</span>
+        <span>People strategy • process design • technology systems</span>
+      </div>
+    </footer>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
